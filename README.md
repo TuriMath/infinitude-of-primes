@@ -4,6 +4,8 @@
 
 **Source.** Euclid, *Elements* IX.20; Wikipedia, "Euclid's theorem"; Wiedijk, *Formalizing 100 Theorems*, item 11.
 
+**Status.** Verified, Tier 0 (calibration): Mathlib already has the result, and we re-proved it to test the pipeline.
+
 This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
 
 ## What is here
@@ -16,6 +18,8 @@ This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://g
 | [`Theorems/InfinitudeOfPrimes/Proof.lean`](Theorems/InfinitudeOfPrimes/Proof.lean) | The proof of the theorem |
 | [`data/tasks/InfinitudeOfPrimes.json`](data/tasks/InfinitudeOfPrimes.json) | Metadata: attempts, Mathlib lemmas used, notes |
 | [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+
+To judge whether the theorem is the right one, read `A.lean`; `Proof.lean` proves `main : A.Statement`.
 
 ## How it was proved
 
