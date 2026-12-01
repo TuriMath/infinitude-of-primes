@@ -1,27 +1,20 @@
-# Infinitude of primes
+# Migrate from TuriMath/theorems (theorems#8)
 
-**Statement.** There are infinitely many prime numbers.
+There are infinitely many primes.
 
-**Source.** Euclid, *Elements* IX.20; Wikipedia, "Euclid's theorem"; Wiedijk, *Formalizing 100 Theorems*, item 11.
+**Source:** Wikipedia, Euclid's theorem (lead sentence); Euclid, Elements IX.20; Wiedijk, Formalizing 100 Theorems, item 11.
+**Status:** verified, Tier 0. This one is calibration: Mathlib already has the result, and we re-proved it to test the pipeline.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/InfinitudeOfPrimes/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/InfinitudeOfPrimes/A.lean`](Theorems/InfinitudeOfPrimes/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/InfinitudeOfPrimes/B.lean`](Theorems/InfinitudeOfPrimes/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/InfinitudeOfPrimes/Equiv.lean`](Theorems/InfinitudeOfPrimes/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/InfinitudeOfPrimes/Proof.lean`](Theorems/InfinitudeOfPrimes/Proof.lean) | The proof of the theorem |
-| [`data/tasks/InfinitudeOfPrimes.json`](data/tasks/InfinitudeOfPrimes.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+Euclid with n!+1: a prime factor p is not <= n, else p divides n! and 1. Did not use Nat.exists_infinite_primes or Nat.not_bddAbove_setOfPred_prime. Two lemma names fixed after first build (Set.infinite_of_not_bddAbove needs Mathlib.Data.Set.Finite.Lattice).
 
-Euclid's argument: a prime factor of n!+1 cannot be at most n. It does not use `Nat.exists_infinite_primes`. Mathlib lemmas used: `Nat.exists_prime_and_dvd`, `Nat.dvd_factorial`, `Nat.dvd_add_right`, `Set.infinite_of_not_bddAbove`.
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain: Lean `v4.36.0`, Mathlib pinned in `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
